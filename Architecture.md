@@ -1,21 +1,44 @@
 The app is divided into **modules**, each of which has its own folder.
 
-Currently, there's only the `news` module, but that's about to change. Probably.
+Every module has three layers:
 
-Every module has a similar structure:
+- The **data** layer cares about fetching and storing data.
+- The **domain** layer cares about changing the data.
+- The **widgets** layer cares about displaying stuff.
+
+Now, let's have a look at all of these layers in more detail:
+
+## The data layer
+
+Data is organized into repositories (short "repos").
+Every repository can `fetch` data, returning a stream of data to the caller.
+
+Depending on the amount of data and the mutability of the data, there are different kinds of repositories:
+
+data      | infinite amount     | finite amount
+----------|---------------------|--------------------------
+immutable | `Repository`        | `FiniteRepository`
+mutable   | `MutableRepository` | `MutableFiniteRepository`
+
+There are already some storages implemented as repositories.
+For example, the `PermanentJsonStorage` is a `MutableFiniteRepository`, allowing you to store JSON in SharedPreferences.
+Or there's `PermanentStorage` which serializes the items to JSON and uses the `PermanentJsonStorage` to store them.
+You'll also find repositories that accept other repositories as a `source`: For example, the `CachedStorage` only fetches data from the underlying `source` if they're not cached yet.
+
+Taking advantage of the modularity of repositories, streams of data from a variety of sources can be organized and offered to the other layers in a centralized way.
+Here's an example of how the fetching of news articles may look like:
+
+// TODO: image of repository
+
+## Domain layer
 
 - The `model.dart` file contains all the classes that make up the relevant data structures for that module.
 - The `bloc.dart` file contains the BLoC (business logic component), a class that handles the business logic of the module. It provides convenient methods to the UI and uses `Future`s or `Stream`s for returning data where it's appropriate.
-- The `widget` folder contains all the widgets that are used to render stuff from that module - that includes everything from a small helper widget up to the screens.
+
+## Widgets layer
+
+- Here are all the widgets that are used to render stuff from that module - that includes everything from a small helper widget up to the screens.
+
+## Module-level files
+
 - The `<module name>.dart` file offers only the entry points of this module to be used by other parts of the app.
-
-## Example
-
-Let's take the `news` module as an example.
-
-- The `model.dart` contains the `Article` class.
-- The `bloc.dart` contains the logic for fetching articles from the server and storing them. It provides two methods to the UI:
-  - `Future<Article> getArticleByIndex(int index)` for loading an article asynchronously.
-  - `void refresh()` for refreshing the list of articles.
-- The `widget` folder contains loads of widgets - if you have any questions, I encourage you to have a look at how they work. This topic will probably be explained in another wiki entry soon.
-- The `news.dart` file publishes the `NewsScreen` widget to the rest of the app, as this is the only entry point to this module.
