@@ -28,7 +28,7 @@ You'll also find repositories that accept other repositories as a `source`: For 
 Taking advantage of the modularity of repositories, streams of data from a variety of sources can be organized and offered to the other layers in a centralized way.
 Here's an example of how the fetching of news articles may look like:
 
-// TODO: image of repository
+![repository chains](https://raw.githubusercontent.com/wiki/schul-cloud/schulcloud-flutter/Repository_chains.svg)
 
 ## Domain layer
 
