@@ -6,7 +6,7 @@ The `core` module is special, as it includes the basic functionality of the app 
 
 Every module consists of three layers:
 
-![the layer cake](layer_cake.svg)
+![the layer cake](Layer_cake.svg)
 
 - The **data** layer cares about fetching, storing and organizing data.
 - The **BLoC** layer (BLoC is short for "Business Logic Component") cares about actually working with the data. It depends on the data layer.
