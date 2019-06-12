@@ -4,13 +4,13 @@ The app is divided into **modules**, each of which has its own folder.
 There are several modules like the `dashboard`, the `news` section etc.
 The `core` module is special, as it includes the basic functionality of the app and every other module depends on it.
 
-Every module has three layers:
+Every module consists of three layers:
 
-![the layer cake](Layer_cake.svg)
+![the layer cake](layer_cake.svg)
 
-- The **data** layer cares about fetching and storing data.
-- The **BLoC** layer (short for "Business Logic Component") cares about changing and actually working with the data and depends on the data layer.
-- The **widgets** layer cares about displaying stuff and depends on the bloc layer.
+- The **data** layer cares about fetching, storing and organizing data.
+- The **BLoC** layer (BLoC is short for "Business Logic Component") cares about actually working with the data. It depends on the data layer.
+- The **widgets** layer cares about displaying stuff and depends on the BLoC layer.
 
 Now, let's have a look at all of these layers in more detail:
 
@@ -18,9 +18,8 @@ Now, let's have a look at all of these layers in more detail:
 
 These are the main concepts:
 
-* **ID**s identify objects uniquely among items of the same type.
-* **Entities** are objects that take care of their own ID.
-* **Repositories** can store objects, identifying them by their ID. Objects stored in repositories are called **items**.
+* **Repositories** can store objects. Objects which are stored in repositories are called **items**. Among all items in a repository, they are uniquely identified by **ID**s.
+* **Entities** are objects that save their own ID.
 
 Repositories are quite interesting, so let's have a closer look at them:
 
@@ -29,7 +28,7 @@ Repositories are quite interesting, so let's have a closer look at them:
 * Some repositories are *mutable*, so you can `update` items.
 
 There are already some repositories implemented.
-Here's just a quick look at three very different kind of repositories:
+Here's just a quick look at three very different ones:
 
 * The `SharedPreferencesStorage` is a mutable and finite repository of `String`s, allowing you to store them in the `SharedPreferences`.
 * Or there's `JsonToStringTransformer` which stores JSON items by serializing them and saving them to a provided `Repository<String>`.
