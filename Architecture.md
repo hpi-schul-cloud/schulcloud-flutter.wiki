@@ -2,9 +2,9 @@
 
 The app is divided into **modules**, each of which has its own folder.
 There are several modules like the `dashboard`, the `news` section etc.
-The `core` module is special, as it includes the basic functionality of the app and every other module depends on it.
+The `core` module is special, as it includes the basic services and functionality of the app and every other module depends on it.
 
-Every module consists of three layers:
+Every module except the `core` module consists of three layers:
 
 ![the layer cake](Layer_cake.svg)
 
@@ -18,7 +18,7 @@ Now, let's have a look at all of these layers in more detail:
 
 These are the main concepts:
 
-* **Repositories** can store objects. Objects which are stored in repositories are called **items**. Among all items in a repository, they are uniquely identified by **ID**s.
+* **Repositories** can store objects. Objects which are stored in repositories are called **items**. Among all items in a repository, an item can be uniquely identified by its **ID**.
 * **Entities** are objects that save their own ID.
 
 Repositories are quite interesting, so let's have a closer look at them:
@@ -30,18 +30,17 @@ Repositories are quite interesting, so let's have a closer look at them:
 There are already some repositories implemented.
 Here's just a quick look at three very different ones:
 
-* The `SharedPreferencesStorage` is a mutable and finite repository of `String`s, allowing you to store them in the `SharedPreferences`.
+* `SharedPreferences` is a mutable and finite repository of `String`s, allowing you to store them on the device.
 * Or there's `JsonToStringTransformer` which stores JSON items by serializing them and saving them to a provided `Repository<String>`.
 * The `CachedRepository` accepts a `source` and a `cache` repository. When fetching items, it first returns the item from the `cache` and returns the item from the `source` afterwards.
 
 By now, you probably realized that all of these repositories only do very simple, deterministic tasks.
-Because that makes repositories modular, they can be composed into more powerful, higher-level repositories that do elegantly handle the complex organization of streams from a variety of sources.
-To see an example of how that might look like, have a look at the next section.
+Because that makes repositories modular, they can be composed into more powerful, higher-level repositories that elegantly handle the complex organization of streams from a variety of sources.
 
 ## BLoC layer
 
 In contrast to both other layers, this layer is quite simple.
-The BLoC's only job is to provide actions data to the widgets layer, acting as a mediator between both other layers.
+The BLoC's only job is to provide actions and data to the widgets layer, acting as a mediator between both other layers as well as the `core` module's services (like `ApiService` or `AuthenticationService`).
 
 ### Interacting with the data layer
 
@@ -69,10 +68,14 @@ If you're familiar with Flutter widgets, you'll immediately notice the style tha
 
 ### Interacting with the widget layer
 
+The widget layer can access the BLoCs through providers (from the `provider` package), so the BLoC are like transient objects that can be accessed anywhere in its module.
+
 All the actions and data providers offered to the widget layer should be asynchronous, returning either `Future`s or `Stream`s.
 
 ## Widgets layer
 
-Here are all the widgets that are used to render stuff for that module - that includes everything from a small helper widget up to the whole screens.
+Here are all the widgets that are used to render stuff for that module — that includes everything from a small helper widget up to the whole screens.
 
-Common widgets that are used across multiple modules and are not already shipped in packages, are provided by the `core` module.
+Common widgets that are used across multiple modules and are not already (or yet) shipped in individual Flutter packages, are provided by the `core` module.
+
+Every module except `core` has a main widget named `<module name>Screen`.
