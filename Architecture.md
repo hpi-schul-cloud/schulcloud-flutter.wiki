@@ -79,3 +79,15 @@ Here are all the widgets that are used to render stuff for that module — that 
 Common widgets that are used across multiple modules and are not already (or yet) shipped in individual Flutter packages, are provided by the `core` module.
 
 Every module except `core` has a main widget named `<module name>Screen`.
+
+## A word about `core`
+
+As said above, the `core` module is somewhat special as it provides features the other modules depend on.
+For example, it offers various repositories and classes like `Id` and `Entity` and `BlocConsumer` (a helper class that can be mixed into other classes to get easy access to a provider's BLoC).
+
+But most importantly, it provides services throughout the app.
+Just like BLoCs, services are provided using `Provider`s. There are several services accessible anywhere in the app using `Provider.of<ServiceType>(context)`:
+
+* `AuthenticationStorageService`: A service that can store an email and an access token. Just call `auth.email = ...` or `auth.token = ...` and you'll be able to retrieve them easily. To check whether a `token` exists, there's a convenient `auth.isAuthorized`. `auth.logout()` clears both fields.
+* `NetworkService`: A service that can make network requests to the API. Uses the `AuthentificationStorageService`'s credentials if they exist.
+* `ApiService`: A service that can make API requests. Wraps the `NetworkService` to be type-safe.
