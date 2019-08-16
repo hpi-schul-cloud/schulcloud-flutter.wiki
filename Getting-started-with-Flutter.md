@@ -26,4 +26,4 @@ If you need more help, don't hesitate to contact [@marcelgarus](https://telegram
 
 ---
 
-**Next read**: [Getting to know the Schul-Cloud app architecture](Architecture)
+**Next read**: [Get comfortable with the development workflow](Development-workflow)
