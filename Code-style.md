@@ -4,11 +4,10 @@ Here are some amendments specific to this project:
 
 ## Imports
 
-There are basically 4 types of imports that should be organized into four distinct groups, separated by a newline:
+There are basically 3 types of imports that should be organized into four distinct groups, separated by a newline:
 
 * Dart-Imports like `import 'dart:ui';`.
-* Package imports like `import 'package:flutter/flutter.dart';` or `import 'package:provider/provider.dart';`.
-* Imports of other modules of the app like `import 'package:schulcloud/dashboard/dashboard.dart';`.
+* Package imports like `import 'package:flutter/flutter.dart';` or imports of other modules like `import 'package:schulcloud/app/app.dart';`.
 * Imports of files in the same module. To make the code more succinct, these should be relative imports like `import '../bloc.dart';`
 
 <details>
@@ -19,7 +18,6 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import 'package:schulcloud/utils/placeholder.dart';
 
 import '../model.dart';
