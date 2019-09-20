@@ -53,9 +53,11 @@ If arguments to a function are not used by that function, they can be named `_` 
 <details>
 <summary>Example</summary>
 
+```dart
 ProxyProvider<SomeService, OtherService>(
   builder: (_, some, __) => OtherService(some: some),
-),
+);
+```
 </details>
 
 ## Widgets
@@ -81,6 +83,7 @@ This should be the order of functions in a widget (note some of them are optiona
 
 <details>
 <summary>Example</summary>
+
 ```dart
 [inside a StatelessWidget or the State of a StatefulWidget]
 
