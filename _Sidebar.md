@@ -11,3 +11,4 @@
 
 - [Create a module](/schul-cloud/schulcloud-flutter/wiki/Create-a-module)
 - [L10n (Localization)](/schul-cloud/schulcloud-flutter/wiki/L10n-(Localization))
+- [Run the app](/schul-cloud/schulcloud-flutter/wiki/Run-the-app)

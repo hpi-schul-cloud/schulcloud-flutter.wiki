@@ -16,10 +16,9 @@ Once you have selected an issue to work on, assign yourself to that issue so we 
 2. Create a new branch `issue/<id>-<lowercase-issue-title-with-dashes>` (e.g., `issue/103-use-filebrowserpageroute-globally`) and switch to that branch.
 3. Open the cloned project in (preferably) [Visual Studio Code](https://code.visualstudio.com/). You should see a notification with recommended extensions.
 4. Run our code generators:
-  1. Run `flutter packages get` (if the VS Code plugin hasn't done so already)
+  1. Run `flutter packages get` (if Flutter's VS Code plugin hasn't done so already)
   2. Run `flutter packages pub run build_runner build`
   3. Run `flutter pub run intl_utils:generate` (or use the [Flutter Intl][flutter-intl] extension in VS Code)
-  4. Run `flutter run --flavor=sc`
 
 
 ## Working on stuff
@@ -27,6 +26,7 @@ Once you have selected an issue to work on, assign yourself to that issue so we 
 Work on your code. Repeat:
 
 - Implement your changes. Make sure your code adheres to the [code style guidelines](Code-style.md).
+- Run the app: Choose the predefined <kbd>SC</kbd>-launch-config in VS Code or run `flutter run --flavor=sc` on your command line.
 - Commit your changes.
 - Push to the repo (or your fork).
 
@@ -38,3 +38,6 @@ When you're done, file a pull request. We will take a look at your code and once
 ---
 
 **Next read**: [Getting to know the Schul-Cloud app architecture](Architecture)
+
+
+[flutter-intl]: https://marketplace.visualstudio.com/items?itemName=localizely.flutter-intl
