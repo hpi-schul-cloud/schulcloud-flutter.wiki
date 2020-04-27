@@ -4,7 +4,7 @@
 
 Visit the [issues](https://github.com/schulcloud/schulcloud-flutter/issues) and look for an interesting problem you want to solve.
 
-- If you're new to this project, we recommend issues tagged with [<kbd>good first issue</kbd>](https://github.com/schul-cloud/schulcloud-flutter/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22).
+- If you're new to this project, we recommend issues tagged with [<kbd>good first issue</kbd>](https://github.com/schul-cloud/schulcloud-flutter/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22+no%3Aassignee).
 - We use GitHub projects to plan our next steps and set priorities: [schulcloud-flutter/projects](https://github.com/schul-cloud/schulcloud-flutter/projects).
 
 Once you have selected an issue to work on, assign yourself to that issue so we don't end up with two people doing the same thing^^
