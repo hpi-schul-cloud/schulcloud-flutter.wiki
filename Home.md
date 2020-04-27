@@ -1,4 +1,5 @@
-Welcome to the Schul-Cloud Flutter wiki!  
+## Welcome to the Schul-Cloud Flutter wiki!
+
 You probably landed here because you want to contribute to the Schul-Cloud project.
 
 Here's how to get started:
