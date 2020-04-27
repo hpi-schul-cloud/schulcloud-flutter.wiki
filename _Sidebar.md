@@ -9,5 +9,5 @@
 
 ## How Tos
 
-- [Create a module](/schul-cloud/schulcloud-flutter/how-tos/Create-a-module)
-- [L10n (Localization)](/schul-cloud/schulcloud-flutter/how-tos/L10n-(Localization))
+- [Create a module](/schul-cloud/schulcloud-flutter/Create-a-module)
+- [L10n (Localization)](/schul-cloud/schulcloud-flutter/L10n-(Localization))
