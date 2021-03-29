@@ -5,13 +5,13 @@ Before contributing code to this repo, you probably should get to know Flutter.
 There are loads of [Flutter Codelabs](https://flutter.dev/docs/codelabs) that cover most of what's needed for the app.
 
 If you already have experience in programming for another platform, there are tutorials tailored specifically at [Android](https://flutter.dev/docs/get-started/flutter-for/android-devs), [iOS](https://flutter.dev/docs/get-started/flutter-for/ios-devs), [web](https://flutter.dev/docs/get-started/flutter-for/web-devs), [React Native](https://flutter.dev/docs/get-started/flutter-for/react-native-devs) and [Xamarin.Forms](https://flutter.dev/docs/get-started/flutter-for/xamarin-forms-devs) developers.
-If you just want an introduction into how declarative layout works, the official Flutter site also [got you covered](https://flutter.dev/docs/get-started/flutter-for/declarative). Generally speaking, there are a great number of resources on the [flutter.dev](https://flutter.dev/) website, so you're very welcome to spend some time there.
+If you just want an introduction to how declarative layout works, the official Flutter site also [got you covered](https://flutter.dev/docs/get-started/flutter-for/declarative). Generally speaking, there are a great number of resources on the [flutter.dev](https://flutter.dev/) website, so you're very welcome to spend some time there.
 
 For a higher-level view on how the Flutter frameworks works and how it compares to other platforms, [this YouTube video](https://youtu.be/VUiVkDpikDI) is a great starting point – it'll help you understand why Flutter is architected the way it is.
 
 ## Gaining experience
 
-Writing Flutter code is the best way to learn thinking about UI in a declarative way.
+Writing Flutter code is the best way to learn to think about UI in a declarative way.
 You can start by trying to implement designs you come up with yourself – for example, try to program some simple, well-designed utility apps that come in handy in your everyday life.
 
 Reading code is also critical in writing good, idiomatic Flutter code.
@@ -20,9 +20,9 @@ Of course, you'll also find loads of widgets on [pub.dev](https://pub.dev/) or i
 
 A great starting point for getting to know more widgets is the ["Widget of the Week" series](https://www.youtube.com/watch?v=b_sQ9bMltGU&list=PLjxrf2q8roU23XGwz3Km7sQZFTdB996iG) of the Flutter YouTube channel.
 
-Most other sub-technologies like the animation framework are moderately easy to grasp when you need them, so I recommend not spending too much time on that up front.
+Most other sub-technologies like the animation framework are moderately easy to grasp when you need them, so I recommend not spending too much time on that upfront.
 
-If you need more help, don't hesitate to contact [@marcelgarus](https://telegram.me/marcelgarus) on Telegram – I'll be happy to help.
+If you need more help, don't hesitate to contact [@JonasWanke](https://t.me/JonasWanke) on Telegram – I'll be happy to help.
 
 ---
 
