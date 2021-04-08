@@ -8,9 +8,9 @@ Here are some amendments specific to this project:
 
 There are basically 3 types of imports that should be organized into four distinct groups, separated by a newline:
 
-- Dart-Imports like `import 'dart:ui';`.
-- Package imports like `import 'package:flutter/flutter.dart';` or imports of other modules like `import 'package:schulcloud/app/app.dart';`.
-- Imports of files in the same module. To make the code more succinct, these should be relative imports like `import '../bloc.dart';`
+* Dart-Imports like `import 'dart:ui';`.
+* Package imports like `import 'package:flutter/flutter.dart';` or imports of other modules like `import 'package:schulcloud/app/app.dart';`.
+* Imports of files in the same module. To make the code more succinct, these should be relative imports like `import '../bloc.dart';`
 
 <details>
 <summary>Example</summary>
@@ -28,12 +28,12 @@ import 'article_screen.dart';
 import 'section.dart';
 import 'theme.dart';
 ```
-</details>
 
+</details>
 
 ## Visibility
 
-Only make stuff non-private, if it's accessed outside of the file.
+Only make stuff non-private if it's accessed outside of the file.
 
 <details>
 <summary>Example</summary>
@@ -47,8 +47,8 @@ class _SampleWidgetState extends State<SampleWidget> {
   void _countUp() => setState(() => _counter++);
 }
 ```
-</details>
 
+</details>
 
 ## Unused parameters
 
@@ -63,8 +63,8 @@ StreamBuilder<Update>(
   builder: (_, snapshot) => MyWidget(snapshot),
 )
 ```
-</details>
 
+</details>
 
 ## Widgets
 
@@ -72,20 +72,19 @@ The widget tree in the `build` function should not contain any closures that are
 
 If the widget tree gets very deep, consider two options:
 
-- If there are parts of the widget tree that don't need to rebuild if the whole widget rebuilds, consider refactoring them to standalone widgets.
-- Otherwise, consider defining helper methods (descriptively named `_buildButton`) for parts of the tree.
-
+* If there are parts of the widget tree that don't need to rebuild if the whole widget rebuilds, consider refactoring them to standalone widgets.
+* Otherwise, consider defining helper methods (descriptively named `_buildButton`) for parts of the tree.
 
 ### The order of functions
 
 This should be the order of functions in a widget (note some of them are optional):
 
-- `initState`
-- `dispose`
-- `didChangeDependencies`
-- `build`
-- helper functions used in `build`
-- helper `build`-functions (`_build...`)
+* `initState`
+* `didChangeDependencies`
+* `dispose`
+* `build`
+* helper functions used in `build`
+* helper `build`-functions (`_build...`)
 
 <details>
 <summary>Example</summary>
@@ -100,4 +99,5 @@ void eat(Banana banana) { /* ... */ }
 Widget _buildHeader(BuildContext context, int someData) { /* ... */ }
 void _onHeaderClicked() { /* ... */ }
 ```
+
 </details>

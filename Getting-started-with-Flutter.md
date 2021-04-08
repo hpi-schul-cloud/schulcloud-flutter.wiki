@@ -22,8 +22,6 @@ A great starting point for getting to know more widgets is the ["Widget of the W
 
 Most other sub-technologies like the animation framework are moderately easy to grasp when you need them, so I recommend not spending too much time on that upfront.
 
-If you need more help, don't hesitate to contact [@JonasWanke](https://t.me/JonasWanke) on Telegram – I'll be happy to help.
-
 ---
 
 **Next read**: [Get comfortable with the development workflow](Development-workflow)
